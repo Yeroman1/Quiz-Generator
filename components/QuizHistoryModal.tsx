@@ -30,27 +30,23 @@ export default function QuizHistoryModal({
     <div className="fixed inset-0 z-[500] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
       <div className="relative w-full max-w-xl max-h-[85vh] flex flex-col rounded-2xl bg-slate-900/95 border border-blue-500/30 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.7)] text-slate-200">
         <div className="flex justify-between items-center pb-4 mb-4 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <span className="text-xl">📊</span>
-            <h2 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-              Quiz History & Stats
-            </h2>
-          </div>
+          <h2 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
+            Quiz History & Stats
+          </h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white text-xl p-1 rounded-lg transition-colors"
+            className="text-slate-400 hover:text-white text-sm px-2 py-1 rounded-lg transition-colors"
           >
-            ✕
+            Close
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto pr-1 space-y-3">
           {history.length === 0 ? (
             <div className="text-center py-10 text-slate-400">
-              <p className="text-3xl mb-2">📝</p>
               <p className="font-medium">No quiz attempts yet.</p>
               <p className="text-xs text-slate-500 mt-1">
-                Complete a quiz to see your performance stats recorded here!
+                Complete a quiz to see your performance stats recorded here.
               </p>
             </div>
           ) : (

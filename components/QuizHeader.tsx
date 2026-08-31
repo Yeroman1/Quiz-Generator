@@ -105,37 +105,30 @@ export default function QuizHeader({
         <button
           type="button"
           onClick={onExit}
-          className="self-start sm:self-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/80 border border-white/15 text-slate-300 hover:text-white hover:border-red-400/50 hover:bg-red-950/30 transition-all flex items-center gap-1"
+          className="self-start sm:self-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/80 border border-white/15 text-slate-300 hover:text-white hover:border-red-400/50 hover:bg-red-950/30 transition-all"
         >
-          <span>✕</span>
-          <span>{state.submitted ? "Close" : "Exit Quiz"}</span>
+          {state.submitted ? "Close" : "Exit Quiz"}
         </button>
       </div>
 
       <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-white/10 text-xs">
         <span className={`px-2.5 py-1 rounded-lg border font-bold uppercase ${diffClass}`}>
-          🎯 {state.data.difficulty}
+          {state.data.difficulty}
         </span>
         <span className="px-2.5 py-1 rounded-lg border border-purple-400/30 bg-purple-950/40 text-purple-200 font-semibold">
-          🏷️ {state.data.topic}
+          {state.data.topic}
         </span>
         <span className="px-2.5 py-1 rounded-lg border border-white/15 bg-slate-800/60 text-slate-300 font-semibold">
-          🔢 {total} Questions
+          {total} Questions
         </span>
 
         <span
           className={`px-3 py-1 rounded-lg border font-bold flex items-center gap-1.5 ml-auto transition-all ${timerBadgeClass}`}
         >
           {isCountdown ? (
-            <>
-              <span>⏳</span>
-              <span>{formatTime(timeRemaining)} remaining</span>
-            </>
+            <span>{formatTime(timeRemaining)} remaining</span>
           ) : (
-            <>
-              <span>⏱️</span>
-              <span>{formatTime(secondsSpent)}</span>
-            </>
+            <span>{formatTime(secondsSpent)}</span>
           )}
         </span>
       </div>

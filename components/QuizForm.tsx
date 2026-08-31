@@ -21,23 +21,23 @@ interface QuizFormProps {
 }
 
 const TOPIC_PRESETS = [
-  { label: "⚡ JavaScript", value: "JavaScript" },
-  { label: "🐍 Python", value: "Python" },
-  { label: "⚛️ React & Next.js", value: "React & Next.js" },
-  { label: "🧠 AI & ML", value: "Artificial Intelligence & Machine Learning" },
-  { label: "🌐 Web Security", value: "Cybersecurity & Web Security" },
-  { label: "🌌 Astronomy & Physics", value: "Astronomy and Quantum Physics" },
+  { label: "JavaScript", value: "JavaScript" },
+  { label: "Python", value: "Python" },
+  { label: "React & Next.js", value: "React & Next.js" },
+  { label: "AI & ML", value: "Artificial Intelligence & Machine Learning" },
+  { label: "Web Security", value: "Cybersecurity & Web Security" },
+  { label: "Astronomy & Physics", value: "Astronomy and Quantum Physics" },
 ];
 
 const COUNT_PRESETS = [3, 5, 10, 15];
 
 const TIMER_PRESETS = [
-  { label: "⏱️ Untimed", value: 0 },
-  { label: "⚡ 1 min", value: 60 },
-  { label: "⏳ 2 mins", value: 120 },
-  { label: "⏱️ 5 mins", value: 300 },
-  { label: "🎯 30s/Q", value: -30 }, // dynamic per question
-  { label: "⚙️ Custom", value: -1 }, // custom
+  { label: "Untimed", value: 0 },
+  { label: "1 min", value: 60 },
+  { label: "2 mins", value: 120 },
+  { label: "5 mins", value: 300 },
+  { label: "30s / Q", value: -30 },
+  { label: "Custom", value: -1 },
 ];
 
 export default function QuizForm({
@@ -52,7 +52,7 @@ export default function QuizForm({
   const [count, setCount] = useState(5);
   const [description, setDescription] = useState("");
   const [difficulty, setDifficulty] = useState("medium");
-  const [timerMode, setTimerMode] = useState<number>(0); // 0 = untimed
+  const [timerMode, setTimerMode] = useState<number>(0);
   const [customMinutes, setCustomMinutes] = useState(3);
   const [customSeconds, setCustomSeconds] = useState(0);
 
@@ -92,8 +92,7 @@ export default function QuizForm({
       {/* Top Action Bar */}
       <div className="flex items-center justify-between gap-2 pb-2">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30">
             {isDemoMode ? "Instant Demo Mode" : "AI Powered"}
           </span>
         </div>
@@ -101,20 +100,18 @@ export default function QuizForm({
           <button
             type="button"
             onClick={onOpenHistory}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-white/15 text-xs text-slate-300 hover:text-white hover:border-blue-400/50 transition-all"
+            className="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-white/15 text-xs text-slate-300 hover:text-white hover:border-blue-400/50 transition-all"
             title="View Past Quizzes"
           >
-            <span>📊</span>
-            <span>History ({historyCount})</span>
+            History ({historyCount})
           </button>
           <button
             type="button"
             onClick={onOpenSettings}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-white/15 text-xs text-slate-300 hover:text-white hover:border-purple-400/50 transition-all"
+            className="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-white/15 text-xs text-slate-300 hover:text-white hover:border-purple-400/50 transition-all"
             title="Configure AI Model & Keys"
           >
-            <span>⚙️</span>
-            <span>Settings</span>
+            Settings
           </button>
         </div>
       </div>
@@ -151,7 +148,7 @@ export default function QuizForm({
           <input
             id="topic-input"
             type="text"
-            placeholder="e.g. Docker & Kubernetes, Quantum Computing, World War II..."
+            placeholder="Enter topic..."
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             disabled={loading}
@@ -198,9 +195,8 @@ export default function QuizForm({
         {/* Custom Timer Configuration */}
         <div className="p-3.5 rounded-xl bg-slate-900/50 border border-white/10 space-y-2">
           <div className="flex justify-between items-center">
-            <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-              <span>⏳</span>
-              <span>Custom Timer & Time Limit:</span>
+            <label className="text-xs font-semibold text-slate-300">
+              Custom Timer & Time Limit:
             </label>
             <span className="text-xs text-purple-300 font-medium">
               {timerMode === 0
@@ -271,7 +267,7 @@ export default function QuizForm({
           </label>
           <textarea
             id="description-input"
-            placeholder="Optional notes or instructions (e.g. 'Focus strictly on Async/Await and Promises in ES2022')..."
+            placeholder="Optional notes or instructions..."
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             disabled={loading}
@@ -297,9 +293,7 @@ export default function QuizForm({
                   <span>Generating Quiz...</span>
                 </>
               ) : (
-                <>
-                  <span>✨ Generate Quiz</span>
-                </>
+                <span>Generate Quiz</span>
               )}
             </button>
           </div>

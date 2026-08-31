@@ -27,37 +27,38 @@ export default function Scoreboard({ state, onRetake, onNewQuiz }: ScoreboardPro
 
   let grade = "C";
   let gradeColor = "from-amber-400 to-orange-500 text-amber-300";
-  let feedbackMessage = "Good attempt! Review the answers below to master this topic.";
+  let feedbackMessage = "Good attempt. Review the answers below to master this topic.";
 
   if (pct === 100) {
     grade = "A+";
     gradeColor = "from-emerald-400 to-green-500 text-emerald-300";
-    feedbackMessage = "🌟 Flawless Mastery! You answered every question correctly.";
+    feedbackMessage = "Flawless Mastery. You answered every question correctly.";
   } else if (pct >= 80) {
     grade = "A";
     gradeColor = "from-green-400 to-emerald-500 text-green-300";
-    feedbackMessage = "🎉 Outstanding Performance! You have a solid grasp of this topic.";
+    feedbackMessage = "Outstanding Performance. You have a solid grasp of this topic.";
   } else if (pct >= 60) {
     grade = "B";
     gradeColor = "from-blue-400 to-cyan-500 text-blue-300";
-    feedbackMessage = "👍 Solid effort! With a little more review, you'll reach 100%.";
+    feedbackMessage = "Solid effort. With a little more review, you'll reach 100%.";
   } else if (pct < 40) {
     grade = "Needs Review";
     gradeColor = "from-red-400 to-pink-500 text-red-300";
-    feedbackMessage = "Keep practicing! Review the detailed explanations below to improve.";
+    feedbackMessage = "Keep practicing. Review the detailed explanations below to improve.";
   }
 
   const handleCopySummary = async () => {
-    const timeInfo = state.timerLimitSeconds > 0
-      ? `⏱️ Time: ${formatSeconds(state.timeSpent)} (Limit: ${formatSeconds(state.timerLimitSeconds)})`
-      : `⏱️ Time: ${formatSeconds(state.timeSpent)}`;
-    const summary = `🏆 Quiz Results: ${state.data.title}\n📊 Score: ${correct}/${total} (${pct}%)\n🎯 Difficulty: ${state.data.difficulty}\n${timeInfo}\n⚡ Generated with AI Quiz Generator`;
+    const timeInfo =
+      state.timerLimitSeconds > 0
+        ? `Time: ${formatSeconds(state.timeSpent)} (Limit: ${formatSeconds(state.timerLimitSeconds)})`
+        : `Time: ${formatSeconds(state.timeSpent)}`;
+    const summary = `Quiz Results: ${state.data.title}\nScore: ${correct}/${total} (${pct}%)\nDifficulty: ${state.data.difficulty}\n${timeInfo}\nGenerated with AI Quiz Generator`;
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      alert("Score summary copied!");
+      alert("Score summary copied.");
     }
   };
 
@@ -95,12 +96,11 @@ export default function Scoreboard({ state, onRetake, onNewQuiz }: ScoreboardPro
     <div className="glass-card mb-4 border border-purple-400/30 p-6 relative overflow-hidden space-y-4">
       {/* Timed Out Warning Alert if auto-submitted */}
       {state.timedOut && (
-        <div className="p-3.5 rounded-xl bg-red-950/70 border border-red-500/50 flex items-center gap-3 text-red-200 text-xs sm:text-sm animate-fadeIn">
-          <span className="text-xl">⏰</span>
+        <div className="p-3.5 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs sm:text-sm animate-fadeIn">
           <div>
-            <p className="font-bold">Time Expired!</p>
+            <p className="font-bold">Time Expired</p>
             <p className="text-slate-300">
-              The custom time limit ran out. Your quiz was automatically submitted with your completed answers.
+              The time limit ran out. Your quiz was automatically submitted with your completed answers.
             </p>
           </div>
         </div>
@@ -109,12 +109,9 @@ export default function Scoreboard({ state, onRetake, onNewQuiz }: ScoreboardPro
       {/* Header Banner */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-white/10">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-2xl">🏆</span>
-            <h2 className="text-xl sm:text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-purple-300 via-pink-300 to-blue-400">
-              Quiz Completed!
-            </h2>
-          </div>
+          <h2 className="text-xl sm:text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-purple-300 via-pink-300 to-blue-400 mb-1">
+            Quiz Completed
+          </h2>
           <p className="text-xs sm:text-sm text-slate-300">{feedbackMessage}</p>
         </div>
 
@@ -171,16 +168,16 @@ export default function Scoreboard({ state, onRetake, onNewQuiz }: ScoreboardPro
           <button
             type="button"
             onClick={handleCopySummary}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 border border-white/15 text-slate-300 hover:text-white hover:bg-slate-700 transition-all flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 border border-white/15 text-slate-300 hover:text-white hover:bg-slate-700 transition-all"
           >
-            <span>{copied ? "✓ Copied!" : "📋 Copy Score"}</span>
+            {copied ? "Copied" : "Copy Score"}
           </button>
           <button
             type="button"
             onClick={handleExportJSON}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 border border-white/15 text-slate-300 hover:text-white hover:bg-slate-700 transition-all flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 border border-white/15 text-slate-300 hover:text-white hover:bg-slate-700 transition-all"
           >
-            <span>💾 Export JSON</span>
+            Export JSON
           </button>
         </div>
 
@@ -188,16 +185,16 @@ export default function Scoreboard({ state, onRetake, onNewQuiz }: ScoreboardPro
           <button
             type="button"
             onClick={onRetake}
-            className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800/90 border border-purple-400/40 text-purple-200 hover:bg-purple-900/40 transition-all flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800/90 border border-purple-400/40 text-purple-200 hover:bg-purple-900/40 transition-all"
           >
-            <span>🔄 Retake</span>
+            Retake Quiz
           </button>
           <button
             type="button"
             onClick={onNewQuiz}
-            className="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-[0_0_18px_rgba(168,85,247,0.4)] hover:brightness-110 transition-all flex items-center gap-1.5"
+            className="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-[0_0_18px_rgba(168,85,247,0.4)] hover:brightness-110 transition-all"
           >
-            <span>✨ Create New Quiz</span>
+            Create New Quiz
           </button>
         </div>
       </div>

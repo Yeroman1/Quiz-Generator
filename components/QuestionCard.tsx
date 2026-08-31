@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 export interface QuestionData {
   id?: string;
   question: string;
@@ -24,9 +22,9 @@ export interface QuizState {
   selectedAnswers: (string | null)[];
   submitted: boolean;
   score: number;
-  timerLimitSeconds: number; // 0 = stopwatch / untimed, >0 = countdown
-  timeSpent: number; // elapsed seconds
-  timedOut?: boolean; // whether quiz was auto-submitted
+  timerLimitSeconds: number;
+  timeSpent: number;
+  timedOut?: boolean;
 }
 
 interface QuestionCardProps {
@@ -112,7 +110,7 @@ export default function QuestionCard({
                     : "bg-red-500/20 text-red-300 border-red-500/40"
                 }`}
               >
-                {isCorrect ? "✓ Correct (+1)" : "✗ Incorrect"}
+                {isCorrect ? "Correct (+1)" : "Incorrect"}
               </span>
             )}
           </div>
@@ -164,11 +162,7 @@ export default function QuestionCard({
                       : "bg-slate-800 text-slate-400 border border-white/10"
                   }`}
                 >
-                  {state.submitted && isOptionCorrect
-                    ? "✓"
-                    : state.submitted && isOptionSelected && !isOptionCorrect
-                    ? "✗"
-                    : letter}
+                  {letter}
                 </span>
                 <span className="text-sm sm:text-base leading-snug flex-1">{opt}</span>
               </button>
@@ -179,8 +173,8 @@ export default function QuestionCard({
         {/* Explanation Card when submitted */}
         {state.submitted && (
           <div className="mt-4 p-4 rounded-xl bg-purple-950/30 border border-purple-400/30 text-sm text-slate-200">
-            <div className="flex items-center gap-2 font-bold text-purple-300 mb-1">
-              <span>💡 Explanation:</span>
+            <div className="font-bold text-purple-300 mb-1">
+              Explanation:
             </div>
             <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">
               {q.explanation || `The correct answer is "${q.answer}".`}
@@ -197,7 +191,7 @@ export default function QuestionCard({
               disabled={state.index === 0}
               className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800/80 border border-white/15 text-slate-300 hover:bg-slate-700 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
-              ← Previous
+              Previous
             </button>
             <button
               type="button"
@@ -205,7 +199,7 @@ export default function QuestionCard({
               disabled={isLast}
               className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800/80 border border-white/15 text-slate-300 hover:bg-slate-700 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
-              Next →
+              Next
             </button>
           </div>
 
@@ -217,14 +211,14 @@ export default function QuestionCard({
                   onClick={onRetake}
                   className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 border border-purple-500/40 text-purple-200 hover:bg-purple-900/40 transition-all"
                 >
-                  🔄 Retake Quiz
+                  Retake Quiz
                 </button>
                 <button
                   type="button"
                   onClick={onNewQuiz}
                   className="px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-[0_0_16px_rgba(168,85,247,0.4)] hover:brightness-110 transition-all"
                 >
-                  ✨ New Quiz
+                  New Quiz
                 </button>
               </>
             ) : isLast ? (
@@ -245,7 +239,7 @@ export default function QuestionCard({
                 onClick={onNext}
                 className="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-[0_0_16px_rgba(168,85,247,0.4)] hover:brightness-110 transition-all"
               >
-                Next Question →
+                Next Question
               </button>
             )}
           </div>

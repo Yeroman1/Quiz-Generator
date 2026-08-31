@@ -7,12 +7,9 @@ interface LoadingCardProps {
 export default function LoadingCard({ text = "Generating your quiz with AI..." }: LoadingCardProps) {
   return (
     <div className="glass-card p-8 text-center space-y-4 my-4 animate-fadeIn">
-      <div className="relative w-16 h-16 mx-auto">
+      <div className="relative w-14 h-14 mx-auto">
         <div className="absolute inset-0 rounded-full border-4 border-purple-500/20 border-t-purple-400 animate-spin"></div>
         <div className="absolute inset-2 rounded-full border-4 border-cyan-500/20 border-b-cyan-400 animate-spin [animation-direction:reverse]"></div>
-        <div className="absolute inset-0 flex items-center justify-center text-xl">
-          ✨
-        </div>
       </div>
 
       <div>

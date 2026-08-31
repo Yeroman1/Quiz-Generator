@@ -72,10 +72,10 @@ export default function SettingsModal({ isOpen, onClose, settings, onSave }: Set
           </h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white text-xl p-1 rounded-lg transition-colors"
+            className="text-slate-400 hover:text-white text-sm px-2 py-1 rounded-lg transition-colors"
             title="Close"
           >
-            ✕
+            Close
           </button>
         </div>
 
@@ -91,7 +91,7 @@ export default function SettingsModal({ isOpen, onClose, settings, onSave }: Set
                   : "bg-slate-800 border-white/10 text-slate-300 hover:bg-slate-700"
               }`}
             >
-              🚀 Demo / Instant Mode (No Key Needed)
+              Demo / Instant Mode (No Key Needed)
             </button>
             <button
               type="button"

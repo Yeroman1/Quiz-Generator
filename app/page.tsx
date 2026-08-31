@@ -229,7 +229,7 @@ export default function Home() {
       {/* Header Title Banner */}
       <div className="text-center mb-6">
         <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-purple-900/40 border border-purple-500/30 text-purple-300 text-xs font-semibold mb-3 shadow-[0_0_15px_rgba(168,85,247,0.3)]">
-          <span>⚡ Next-Gen Assessment Platform</span>
+          <span>Next-Gen Assessment Platform</span>
         </div>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-300 to-cyan-400 tracking-tight">
           AI Quiz Generator
@@ -256,8 +256,7 @@ export default function Home() {
 
         {error && (
           <div className="glass-card border-red-500/40 bg-red-950/40 p-4 my-4 flex items-center justify-between gap-3 text-red-200 text-sm">
-            <div className="flex items-center gap-2">
-              <span>⚠️</span>
+            <div>
               <span>{error}</span>
             </div>
             <button
